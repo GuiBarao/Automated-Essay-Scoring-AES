@@ -38,15 +38,15 @@ class Leiturabilidade (Extrator):
 
     #14. Gunning Fog index
     def gunningFog(self):
-        return 0.4 * ((self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()()) + 100 * (self.nComplexWords() / self.sofisticacaoLexica.nWords()))
+        return 0.4 * ((self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()) + 100 * (self.nComplexWords() / self.sofisticacaoLexica.nWords()))
         
     #15. Flesch reading ease
     def flesch_readindEase(self):
-        return 226 - 1.04 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()()) - 72 * (sum(self.sofisticacaoLexica.nSyllables_eachWord()()) / self.sofisticacaoLexica.nWords())
+        return 226 - 1.04 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()) - 72 * (sum(self.sofisticacaoLexica.nSyllables_eachWord()) / self.sofisticacaoLexica.nWords())
     
     #16. Flesch Kincaid grade level,
     def flesch_kincaid(self):
-        return 0.36 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()()) + 10.4 * (sum(self.sofisticacaoLexica.nSyllables_eachWord()()) / self.sofisticacaoLexica.nWords()) - 18
+        return 0.36 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()) + 10.4 * (sum(self.sofisticacaoLexica.nSyllables_eachWord()) / self.sofisticacaoLexica.nWords()) - 18
         
     #17. Dale-Chall readability formula
     def dale_chall(self):
@@ -59,20 +59,18 @@ class Leiturabilidade (Extrator):
 
     #18. automated readability index
     def automated_readabilityIndex(self):
-        return (4.6 * (self.sofisticacaoLexica.nLetters() / self.sofisticacaoLexica.nWords()) + 
-                0.44 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()()) - 20)
+        return (4.6 * (self.nLetters() / self.sofisticacaoLexica.nWords()) + 
+                0.44 * (self.sofisticacaoLexica.nWords() / self.sofisticacaoLexica.nSentences()) - 20)
 
     #19. simple measure of Gobbledygook 
     #adaptado
     def simple_gobbledygook(self):
-        return math.sqrt(1.043 * (30 * self.nComplexWords() / self.sofisticacaoLexica.nSentences()()) + 3.1291)
+        return math.sqrt(1.043 * (30 * self.nComplexWords() / self.sofisticacaoLexica.nSentences()) + 3.1291)
 
     #20. LIX
     def lix(self):
         return ((self.nComplexWords() / self.sofisticacaoLexica.nWords()) * 100) + self.sofisticacaoLexica.average_sentenceLen()
     
-    def nWordTypes(self):
-        return len(set(self.tokenizado(exclui_especiais=True, exclui_stopwords=True)))
 
     #21. word variation index
     def word_variationIndex(self):
@@ -94,12 +92,12 @@ class Leiturabilidade (Extrator):
     
     #22. nominal ratio
     def nominal_ratio(self):
-        substantivos = self.posTags.n_substantivos()
+        substantivos = self.n_substantivos()
         preposicoes = self.posTags.n_preposition()
         participios = self.posTags.n_participle()
-        pronomes = self.posTags.n_pronomes()
+        pronomes = self.n_pronomes()
         adverbios = self.posTags.n_adverb()
-        verbos = self.posTags.n_verbos()
+        verbos = self.n_verbos()
 
         try:
             return (substantivos + preposicoes + participios) / (pronomes + adverbios + verbos)

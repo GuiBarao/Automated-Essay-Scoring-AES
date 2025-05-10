@@ -2,7 +2,39 @@
 
 #modelo = joblib.load("modelos_am/kaggle/geral.pkl")
 
+from Extratores.AutoCorrelacao import AutoCorrelacao
+from Extratores.Coerencia import Coerencia
+from Extratores.DadosEspaciais import DadosEspaciais
+from Extratores.DiversidadeLexica import DiversidadeLexica
+from Extratores.Gramatica import Gramatica
+from Extratores.Leiturabilidade import Leiturabilidade
+from Extratores.Mecanica import Mecanica
+from Extratores.PosTags import PosTags
 from Extratores.SofisticacaoLexica import SofisticacaoLexica
+
+
+def extrair_geral(texto):
+
+    autocorrelacao = AutoCorrelacao(texto)
+    coerencia = Coerencia(texto)
+    dados_espaciais = DadosEspaciais(texto)
+    diversidade = DiversidadeLexica(texto)
+    gramatica = Gramatica(texto)
+    leiturabilidade = Leiturabilidade(texto)
+    mecanica = Mecanica(texto)
+    pos_tags = PosTags(texto)
+    autocorrelacao = SofisticacaoLexica(texto)
+
+    
+    return (autocorrelacao.extrair() +  
+            coerencia.extrair() + 
+            dados_espaciais.extrair() + 
+            diversidade.extrair() + 
+            gramatica.extrair() + 
+            leiturabilidade.extrair() + 
+            mecanica.extrair() + 
+            pos_tags.extrair() + 
+            autocorrelacao.extrair())
 
 
 txt = '''As minhas tintas
@@ -35,7 +67,5 @@ e disse ah tive uma idéia e VoU compra umas tintas Para
 e deU a Clara ficou muito feliz e ela gostou
 Muito.'''
 
-ext = SofisticacaoLexica(txt)
-
-print(ext.extrair())
+print(extrair_geral(txt))
 

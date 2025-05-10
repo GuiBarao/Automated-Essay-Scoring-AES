@@ -3,8 +3,6 @@ import syllapy
 
 class SofisticacaoLexica(Extrator):
 
-    def __init__(self, texto):
-        super().__init__(texto)
 
     def extrair(self):
         return [
@@ -64,27 +62,7 @@ class SofisticacaoLexica(Extrator):
     # 6. average word length
     def average_wordLen(self):
         return sum(self.tamanho_palavras()) / self.nWords()
-        
     
-    def sentences(self):
-        pontos = ['.','!','?']
-        sentencas = []
-        tokens = self.tokenizado()
-
-        sentenca_aux = []
-        for token in tokens:
-
-            if token in pontos:
-                sentencas.append(sentenca_aux)
-                sentenca_aux = []
-            else:
-                if token.isalpha():
-                    sentenca_aux.append(token)
-        
-        if len(sentenca_aux) != 0 : 
-            sentencas.append(sentenca_aux)
-
-        return sentencas
 
     #7. number of sentences
     def nSentences(self):
