@@ -1,4 +1,4 @@
-from Extratores.Extrator import Extrator
+from models.Extratores.Extrator import Extrator
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 

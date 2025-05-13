@@ -1,8 +1,8 @@
-from Extratores.Extrator import Extrator
+from models.Extratores.Extrator import Extrator
 import pandas as pd
 import math
-from Extratores.SofisticacaoLexica import SofisticacaoLexica
-from Extratores.PosTags import PosTags
+from models.Extratores.SofisticacaoLexica import SofisticacaoLexica
+from models.Extratores.PosTags import PosTags
 
 class Leiturabilidade (Extrator):
 

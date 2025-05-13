@@ -1,0 +1,38 @@
+from enum import Enum
+from models.TipoCorpus import TipoCorpus
+
+class TipoModelo(Enum):
+
+    AUTOCORRELACAO = 0 
+    COERENCIA = 1 
+    DADOS_ESPACIAIS = 2 
+    DIVERSIDADE_LEXICA = 3 
+    GRAMATICA = 4
+    LEITURABILIDADE = 5 
+    MECANICA = 6 
+    POS_TAGS = 7 
+    SOFISTICACAO_LEXICA = 8
+
+    def arquivo_modelo(tipoModelo):
+        mapa_arquivos = {TipoModelo.AUTOCORRELACAO : "autocorrelacao_espacial.pkl", 
+                    TipoModelo.COERENCIA : "coerencia.pkl", 
+                    TipoModelo.DADOS_ESPACIAIS : "dados_espaciais.pkl", 
+                    TipoModelo.DIVERSIDADE_LEXICA: "diversidade_lexica.pkl",
+                    TipoModelo.GRAMATICA: "gramatica.pkl", 
+                    TipoModelo.LEITURABILIDADE: "leiturabilidade.pkl", 
+                    TipoModelo.MECANICA: "mecanica.pkl", 
+                    TipoModelo.POS_TAGS: "pos_tags.pkl", 
+                    TipoModelo.SOFISTICACAO_LEXICA: "sofisticacao_lexica.pkl",
+                    None: "geral.pkl"}
+        
+        return mapa_arquivos[tipoModelo]
+
+
+    @classmethod
+    def caminho(corpus, tipo_modelo, tipo_corpus):
+
+        caminho_corpus = TipoCorpus.caminho_corpus(tipo_corpus)
+
+        return caminho_corpus + "\\" + TipoModelo.arquivo_modelo(tipo_modelo)
+
+        

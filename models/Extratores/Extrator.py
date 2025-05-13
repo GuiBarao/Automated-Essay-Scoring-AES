@@ -15,7 +15,6 @@ class Extrator(ABC):
     def extrair(self) -> list : pass
 
 
-
     def tokenizado(self, exclui_stopwords = False, exclui_especiais = False, lower = False):
         self.texto = str(self.texto).replace('\n', ' ')
         

@@ -1,4 +1,4 @@
-from Extratores.Extrator import Extrator
+from models.Extratores.Extrator import Extrator
 
 class Gramatica(Extrator):
 
