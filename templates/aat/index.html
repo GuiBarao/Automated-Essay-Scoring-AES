@@ -1,11 +1,27 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href = "{% static '/styles/styles.css' %}">
 </head>
 <body>
-    <h1>Teste</h1>
+
+    <header>
+        <img class = "icone" src="{% static '/imagens/login.svg' %}" />
+    </header>
+
+    <main>
+        <h1 class = "titulo">Avaliação Automática de Textos</h1>
+
+        <textarea id="campo_textual" class = "campo_textual"></textarea>
+        <button onclick="submissao()">Submeter</button>
+    </main>
+
 </body>
+
+<script src="{% static '/javascript/script.js' %}">  </script>
+
 </html>
