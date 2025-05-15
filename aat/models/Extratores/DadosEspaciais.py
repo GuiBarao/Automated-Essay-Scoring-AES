@@ -1,8 +1,8 @@
-from models.Extratores.Extrator import Extrator
+from .Extrator import Extrator
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from scipy.spatial.distance import pdist, squareform
-from models.Extratores.Coerencia import Coerencia
+from .Coerencia import Coerencia
 
 class DadosEspaciais(Extrator):
 

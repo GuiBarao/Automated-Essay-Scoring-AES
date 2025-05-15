@@ -1,4 +1,4 @@
-from models.Extratores.Extrator import Extrator
+from .Extrator import Extrator
 import syllapy
 
 class SofisticacaoLexica(Extrator):

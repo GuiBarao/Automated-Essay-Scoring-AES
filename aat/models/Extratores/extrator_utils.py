@@ -1,13 +1,13 @@
-from models.Extratores.AutoCorrelacao import AutoCorrelacao
-from models.Extratores.Coerencia import Coerencia
-from models.Extratores.DadosEspaciais import DadosEspaciais
-from models.Extratores.DiversidadeLexica import DiversidadeLexica
-from models.Extratores.Gramatica import Gramatica
-from models.Extratores.Leiturabilidade import Leiturabilidade
-from models.Extratores.Mecanica import Mecanica
-from models.Extratores.PosTags import PosTags
-from models.Extratores.SofisticacaoLexica import SofisticacaoLexica
-from models.TipoModelo import TipoModelo
+from .AutoCorrelacao import AutoCorrelacao
+from .Coerencia import Coerencia
+from .DadosEspaciais import DadosEspaciais
+from .DiversidadeLexica import DiversidadeLexica
+from .Gramatica import Gramatica
+from .Leiturabilidade import Leiturabilidade
+from .Mecanica import Mecanica
+from .PosTags import PosTags
+from .SofisticacaoLexica import SofisticacaoLexica
+from ..enums.TipoModelo import TipoModelo
 
 def instancia_extrator(tipo_modelo, texto):
 

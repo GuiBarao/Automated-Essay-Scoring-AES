@@ -1,5 +1,5 @@
-from models.Extratores.Extrator import Extrator
-from models.Extratores.SofisticacaoLexica import SofisticacaoLexica
+from .Extrator import Extrator
+from .SofisticacaoLexica import SofisticacaoLexica
 import math
 import pandas as pd
 
