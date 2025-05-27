@@ -24,6 +24,6 @@ def submeter_texto(request):
             return JsonResponse({"avaliacao": int(avaliacao)})
         
         except(Exception):
-            return JsonResponse({"Erro na avaliacação" : Exception})
+            return JsonResponse({"Status 400" :"Erro na avaliacação"})
     else:
         return JsonResponse({"Erro" : "Método de requisição não permitido"})
