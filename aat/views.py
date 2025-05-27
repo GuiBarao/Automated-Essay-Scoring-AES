@@ -3,6 +3,7 @@ from aat.models.Texto import Texto
 from django.http import JsonResponse
 import json
 from django.contrib.auth.models import User
+from django.views.decorators.csrf import csrf_exempt
 
 
 # Create your views here.
@@ -10,20 +11,19 @@ from django.contrib.auth.models import User
 def index(request):
     return render(request, "aat\\index.html")
 
+@csrf_exempt 
 def submeter_texto(request):
     if(request.method == 'POST'):
 
-        novo_texto = request.POST.get('texto')
+        novo_texto = json.loads(request.body).get('texto')
 
         texto = Texto( texto = novo_texto)
 
         try:
             avaliacao = texto.avaliacao()
-            return render(request, "aat\\index.html", {"avaliacao": int(avaliacao)})
+            return JsonResponse({"avaliacao": int(avaliacao)})
         
         except(Exception):
-            print("Erro na avaliação")
-        
-        
+            return JsonResponse({"Erro na avaliacação" : Exception})
     else:
-        return render(request, "aat\\index.html")
+        return JsonResponse({"Erro" : "Método de requisição não permitido"})
