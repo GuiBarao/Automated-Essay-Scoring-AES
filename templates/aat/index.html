@@ -1,33 +1,77 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Avaliação de Textos</title>
     <link rel="stylesheet" href = "{% static '/styles/styles.css' %}">
 </head>
 <body>
 
     <header>
-        <img class = "icone" src="{% static '/imagens/login.svg' %}" />
+
+        <div class = "titulo_pagina">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide 
+            lucide-file-text-icon lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+
+            <h1>Avaliação Automática de Textos</h1>
+        </div>
+
+
     </header>
 
     <main>
-        <h1 class = "titulo">Avaliação Automática de Textos</h1>
 
-        <form method="POST", action="/submeter_texto">
+        <section class="campo_submissao">
+
+            <div class="titulo">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+
+                <h1>Escreva seu texto</h1>
+            </div>
+
+
+            <div class = "inputs">
+                
+                <div class = "wrapper-label-avaliacao">
+                    <div class = "label_texto">
+
+                        <p>Etiqueta do texto</p>
+                        <input type="text" />
+                        
+                    </div>
+
+
+                    <div class = "avaliacao">
+                        {% if avaliacao %}
+                            <p>Avaliação</p>
+                            <div class="display_avaliacao">
+                                
+                                    <p>{{ avaliacao }}</p>
+                                
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            <form method="POST", action="/submeter_texto">
             {% csrf_token %}
-            <textarea name="texto" id="campo_textual" class = "campo_textual"></textarea>
-            <button type="submit">Submeter</button>
-           
-        </form>
 
-        <div class="avaliacao">
-            {% if avaliacao %}
-                <p>Resultado: {{ avaliacao }}</p>
-            {% endif %}
-        </div>
+                <div class="texto_conteudo">
+                    <p> Conteúdo do Texto </p>
+                    <textarea name="texto"> </textarea>
+                </div>
+
+                <button>   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle-icon lucide-sparkle"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                Submeter texto</button>
+            </form>
+
+            </div>
+        </section>
 
     </main>
 

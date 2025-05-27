@@ -19,7 +19,7 @@ def submeter_texto(request):
 
         try:
             avaliacao = texto.avaliacao()
-            return render(request, "aat\\index.html", {"avaliacao": avaliacao})
+            return render(request, "aat\\index.html", {"avaliacao": int(avaliacao)})
         
         except(Exception):
             print("Erro na avaliação")
