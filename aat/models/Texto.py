@@ -18,7 +18,7 @@ class Texto(models.Model):
 
         modelo = joblib.load(caminho_modelo)
 
-        return modelo.predict([atributos])
+        return modelo.predict([atributos])[0]
 
     def extrair_atributos(self):
 

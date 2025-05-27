@@ -17,6 +17,13 @@ def submeter_texto(request):
 
         texto = Texto( texto = novo_texto)
 
-        return JsonResponse({"avaliacao" : texto.avaliacao()})
+        try:
+            avaliacao = texto.avaliacao()
+            return render(request, "aat\\index.html", {"avaliacao": avaliacao})
+        
+        except(Exception):
+            print("Erro na avaliação")
+        
+        
     else:
-        return JsonResponse({"Erro": "Método não permitido"}, status=400)
+        return render(request, "aat\\index.html")
