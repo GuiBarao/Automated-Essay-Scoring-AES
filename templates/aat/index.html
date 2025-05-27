@@ -16,8 +16,19 @@
     <main>
         <h1 class = "titulo">Avaliação Automática de Textos</h1>
 
-        <textarea id="campo_textual" class = "campo_textual"></textarea>
-        <button onclick="submissao()">Submeter</button>
+        <form method="POST", action="/submeter_texto">
+            {% csrf_token %}
+            <textarea name="texto" id="campo_textual" class = "campo_textual"></textarea>
+            <button type="submit">Submeter</button>
+           
+        </form>
+
+        <div class="avaliacao">
+            {% if avaliacao %}
+                <p>Resultado: {{ avaliacao }}</p>
+            {% endif %}
+        </div>
+
     </main>
 
 </body>

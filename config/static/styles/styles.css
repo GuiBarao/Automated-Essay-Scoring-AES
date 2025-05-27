@@ -31,3 +31,8 @@ main {
     font-family: "Noto Sans", sans-serif;
     color: #000000;
 }
+
+.avaliacao {
+    color: black;
+    font-size: 30px;
+}

@@ -7,7 +7,6 @@ import joblib
 
 class Texto(models.Model):
 
-    usuario = models.ForeignKey(Usuario, null=False, blank=False, on_delete=models.PROTECT)
     texto = models.TextField(null=False, blank=False)
     data_hora_submissao = models.DateTimeField(auto_now_add=True)
 
@@ -15,7 +14,7 @@ class Texto(models.Model):
     def avaliacao(self):
         atributos = self.extrair_atributos()
 
-        caminho_modelo = TipoModelo.caminho(self.usuario.modelo, self.usuario.corpus)
+        caminho_modelo = TipoModelo.caminho(9, 1)
 
         modelo = joblib.load(caminho_modelo)
 
@@ -23,11 +22,10 @@ class Texto(models.Model):
 
     def extrair_atributos(self):
 
-        if(self.usuario.modelo == TipoModelo.GERAL):
-            return extrair_geral(self.texto)
+        return extrair_geral(self.texto)
 
-        extrator = instancia_extrator(self.usuario.modelo, self.texto)
-        return extrator.extrair()
+        #extrator = instancia_extrator(self.usuario.modelo, self.texto)
+        #return extrator.extrair()
 
         
 '''
