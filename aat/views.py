@@ -2,7 +2,6 @@ from django.shortcuts import render
 from aat.models.Texto import Texto
 from django.http import JsonResponse
 import json
-from django.contrib.auth.models import User
 from django.views.decorators.csrf import csrf_exempt
 
 

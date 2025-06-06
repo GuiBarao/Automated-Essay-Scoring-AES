@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link href="{% static '/styles/usuario/perfil/styles.css' %}" rel="stylesheet" />
+</head>
+<body>
+    
+    <header>
+
+        <div class="menu">
+            <a href="{% url 'home' %}"> <img src="{% static 'images/home.svg'%}"/> Início</a>
+
+           <a href="{% url 'cadastro' %}"> <img src="{% static 'images/cadastro.svg'%}"/> Cadastrar</a>
+
+           <a href="{% url 'login' %}"> <img src="{% static 'images/login.svg'%}"/> Login</a>
+        </div>
+
+        <div class = "titulo_pagina">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide 
+            lucide-file-text-icon lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+
+            <h1>Avaliação Automática de Textos</h1>
+        </div>
+
+
+    </header>
+
+    <main>
+        <h1> Perfil de usuário </h1>
+
+        <div class = "dados_opcoes_wrapper">
+            <div class="dados">
+
+                <h1> <img src="../../images/perfil-black.svg"/> Informações da conta</h1>
+
+                <div class = "output">
+                    <p>Nome de usuário</p>
+                    <div class="display"></div>
+                </div>
+
+                <div class = "output">
+                    <p>Email registrado</p>
+                    <div class="display"></div>
+            </div>
+
+        </div>
+
+
+
+            <div class="opcoes">
+                <h1><img src="../../images/engrenagem.svg"/>  Opções</h1>
+                
+                <button>Vizualizar histórico de avaliações</button>
+                <h2>Ajustar critérios de avaliação</h2>
+                <select> 
+                    <option>Todos</option> 
+                    <option>Autocorrelação espacial</option> 
+                    <option>Coerência</option> 
+                    <option>Dados espaciais</option> 
+                    <option>Diversidade léxica</option> 
+                    <option>Gramática</option> 
+                    <option>Leiturabilidade</option> 
+                    <option>Mecânica</option> 
+                    <option>Numero de cada etiqueta morfológica</option> 
+                    <option>Sofisticação léxica</option> 
+                </select>
+                
+            </div>
+        </div>
+
+    </main>
+
+
+
+</body>
+</html>

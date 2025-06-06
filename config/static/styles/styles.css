@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
-    --gradient_principal: linear-gradient(to right, #2b63bd, #3134b8);
+    --gradient_principal: linear-gradient(to right, #175ac7, #3134b8);
     --cor_texto: #111;
     --fonte-principal: 'Noto Sans', sans-serif;
 }
@@ -17,6 +17,7 @@
 html, body {
     height: 100%;
     font-family: var(--fonte-principal);
+    background-color: #f2e9f8e3;
 }
 
 header {
@@ -26,6 +27,39 @@ header {
     align-content: center;
 }
 
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    gap:10px;
+    padding-right: 20px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    border-radius: 5px;
+    border-style: solid;
+    border-color: #4e4b50;
+    border-width: thin;
+    background-color: #ffffff;   
+    padding: 10px; 
+    font-family: var(--fonte-principal);
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    background: var(--gradient_principal);
+}
+
+.menu a:visited {
+    color:white;
+}
+
+
+
+
 .titulo_pagina {
     display: flex;
     flex-direction: row;
@@ -34,7 +68,7 @@ header {
 }
 
 .titulo_pagina h1{
-    background: linear-gradient(to right, #3b82f6, #6366f1);
+    background:var(--gradient_principal);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -58,11 +92,11 @@ header {
     gap:30px;
     border-radius: 20px;
 
-    border-style: solid;
-    border-width: 1px;
-    border-color: #4e4b50;
+
+
 
     margin-bottom:30px;
+    background-color: #ffffff;
 
 }
 
@@ -163,7 +197,6 @@ header {
     cursor: pointer;
     color: white;
     border-radius: 10px;
-    width: 100%;
 }
 
 
