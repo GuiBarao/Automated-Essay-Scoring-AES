@@ -145,7 +145,7 @@ main h1 {
  
 }
 
-.opcoes button {
+.opcoes a {
     width: 80%;
     cursor: pointer;
     background: var(--gradient_principal);
@@ -153,6 +153,12 @@ main h1 {
     color: #ffffff;
     border-radius: 10px;
     height: 10dvh;
+
+    text-align: center;
+    align-content: center;
+    text-decoration: none;
 }
 
-
+.opcoes a:visited {
+    text-decoration: none;
+}

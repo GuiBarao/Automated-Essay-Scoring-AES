@@ -38,7 +38,7 @@
         <div class = "dados_opcoes_wrapper">
             <div class="dados">
 
-                <h1> <img src="../../images/perfil-black.svg"/> Informações da conta</h1>
+                <h1> <img src="{% static '/images/perfil-black.svg' %}"/> Informações da conta</h1>
 
                 <div class = "output">
                     <p>Nome de usuário</p>
@@ -55,9 +55,9 @@
 
 
             <div class="opcoes">
-                <h1><img src="../../images/engrenagem.svg"/>  Opções</h1>
+                <h1><img src="{% static '/images/engrenagem.svg' %}"/>  Opções</h1>
                 
-                <button>Vizualizar histórico de avaliações</button>
+                <a href="{% url 'historico' %}">Vizualizar histórico de avaliações</a>
                 <h2>Ajustar critérios de avaliação</h2>
                 <select> 
                     <option>Todos</option> 

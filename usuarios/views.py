@@ -10,3 +10,6 @@ def cadastro(request):
 
 def perfil(request):
     return render(request, "usuarios/perfil.html")
+
+def historico(request):
+    return render(request, "usuarios/historico.html")
