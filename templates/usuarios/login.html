@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link href="styles.css" rel="stylesheet"/>
+    <link href="{% static 'styles/usuario/login/styles.css' %}" rel="stylesheet"/>
 </head>
 <body>
     <header>
 
         <div class="usuarios">
-           <a href="../cadastro/index.html"> <img src="../../images/cadastro.svg"/> Cadastrar</a>
+           <a href="{% url 'cadastro' %}"> <img src="{% static '/images/cadastro.svg' %}"/> Cadastrar</a>
 
-           <a href="../../index.html"> <img src="../../images/home.svg"/> Início</a>
+           <a href="{% url 'home' %}"> <img src="{% static '/images/home.svg' %}"/> Início</a>
         </div>
 
         <div class = "titulo_pagina">
@@ -30,7 +30,7 @@
 
     <main>
         <div class="login">
-            <h1 class="titulo"><img src="../../images/login.svg"/> Login</h1>
+            <h1 class="titulo"><img src="{% static '/images/login.svg' %}"/> Login</h1>
 
             <div class = "inputs">
                 
@@ -45,7 +45,7 @@
                 </div>
 
 
-                <button type="submit"> <img src="../../images/login.svg"/>  Entrar </button>
+                <button type="submit"> <img src="{% static '/login/cadastro.svg' %}"/>  Entrar </button>
 
 
             </div>
