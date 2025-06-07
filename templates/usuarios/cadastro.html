@@ -32,24 +32,24 @@
         <div class="cadastro">
             <h1 class="titulo"><img src="{% static 'images/cadastro.svg' %}"/> Cadastro</h1>
 
-            <div class = "inputs">
-                
-                <div class = "email">
-                    <p>Nome de usuário</p>
-                    <input type="email"/>
+            <form action="{% url 'cadastro' %}" method="POST">
+                {% csrf_token %}
+                <div class = "inputs">
+                    
+                        
+                        <div class = "email">
+                            <p>Nome de usuário</p>
+                            <input name="nome_usuario" type="text"/>
+                        </div>
+
+                        <div class = "senha">
+                            <p>Senha</p>
+                            <input name="senha" type="password"/>
+                        </div>
+
+                        <button type="submit"> <img src="{% static 'images/cadastro.svg' %}"/>  Cadastrar </button>
                 </div>
-
-                <div class = "senha">
-                    <p>Senha</p>
-                    <input type="password"/>
-                </div>
-
-
-                <button type="submit"> <img src="{% static 'images/cadastro.svg' %}"/>  Cadastrar </button>
-
-
-            </div>
-
+            </form>
         </div> 
     </main>
 

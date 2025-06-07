@@ -33,20 +33,21 @@
             <h1 class="titulo"><img src="{% static '/images/login.svg' %}"/> Login</h1>
 
             <div class = "inputs">
-                
-                <div class = "email">
-                    <p>Nome de usuário</p>
-                    <input type="email"/>
-                </div>
+                <form>
+                    {% csrf_token %}
+                    <div class = "email">
+                        <p>Nome de usuário</p>
+                        <input type="text" name="nome_usuario"/>
+                    </div>
 
-                <div class = "senha">
-                    <p>Senha</p>
-                    <input type="password"/>
-                </div>
+                    <div class = "senha">
+                        <p>Senha</p>
+                        <input type="password" name="senha"/>
+                    </div>
 
 
-                <button type="submit"> <img src="{% static '/login/cadastro.svg' %}"/>  Entrar </button>
-
+                    <button type="submit"> <img src="{% static '/login/cadastro.svg' %}"/>  Entrar </button>
+                </form>
 
             </div>
 
