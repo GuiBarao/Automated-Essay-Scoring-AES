@@ -33,7 +33,7 @@
             <h1 class="titulo"><img src="{% static '/images/login.svg' %}"/> Login</h1>
 
             <div class = "inputs">
-                <form>
+                <form action="{% url 'login' %}" method="POST">
                     {% csrf_token %}
                     <div class = "email">
                         <p>Nome de usuário</p>
@@ -46,7 +46,7 @@
                     </div>
 
 
-                    <button type="submit"> <img src="{% static '/login/cadastro.svg' %}"/>  Entrar </button>
+                    <button type="submit"> <img src="{% static '/images/login.svg' %}"/>  Entrar </button>
                 </form>
 
             </div>

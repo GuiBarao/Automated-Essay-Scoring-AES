@@ -1,11 +1,27 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.contrib.auth.models import User
-
-
+from django.contrib.auth import authenticate, login as logar_request
+from django.contrib.auth.decorators import login_required
 
 def login(request):
-    return render(request, "usuarios/login.html")
+    if(request.method == "GET"):
+        return render(request, 'usuarios/login.html')
+    elif(request.method == "POST"):
+        nome_usuario = request.POST.get("nome_usuario")
+        senha = request.POST.get("senha")
+
+        usuario = authenticate(username = nome_usuario, password = senha)
+
+        if usuario:
+            logar_request(request, usuario)
+            return HttpResponse("Autenticado")
+        else:
+            return HttpResponse("Email ou senha inválidos.")
+    else:
+        return HttpResponse(404)
+
+
 
 def cadastro(request):
     if request.method == 'GET':
@@ -21,12 +37,14 @@ def cadastro(request):
         
         novo_usuario = User.objects.create_user(username=nome_usuario, password=senha)
         novo_usuario.save()
-        return HttpResponse("Usuário cadastrado com sucesso.")
+        return HttpResponse("Usuário cadastrado com  sucesso.")
         
         
-
+@login_required(login_url='login')
 def perfil(request):
     return render(request, "usuarios/perfil.html")
 
+
+@login_required(login_url='login')
 def historico(request):
     return render(request, "usuarios/historico.html")
