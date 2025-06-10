@@ -1,15 +1,12 @@
 from django.db import models
 
 from .enums.TipoModelo import TipoModelo
-from .Usuario import Usuario
 from .Extratores.extrator_utils import instancia_extrator, extrair_geral
 import joblib
 
 class Texto(models.Model):
 
     texto = models.TextField(null=False, blank=False)
-    data_hora_submissao = models.DateTimeField(auto_now_add=True)
-
 
     def avaliacao(self):
         atributos = self.extrair_atributos()
