@@ -3,6 +3,9 @@ from django.shortcuts import render
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as logar_request
 from django.contrib.auth.decorators import login_required
+from usuarios.models.Perfil import Perfil
+from aat.models.enums.TipoCorpus import TipoCorpus
+from aat.models.enums.TipoModelo import TipoModelo
 
 def login(request):
     if(request.method == "GET"):
@@ -37,6 +40,9 @@ def cadastro(request):
         
         novo_usuario = User.objects.create_user(username=nome_usuario, password=senha)
         novo_usuario.save()
+
+        novo_perfil = Perfil(usuario=novo_usuario, tipoModelo= TipoModelo.GERAL, tipoCorpus=TipoCorpus.FUNDAMENTAL)
+        novo_perfil.save()
         return HttpResponse("Usuário cadastrado com  sucesso.")
         
         

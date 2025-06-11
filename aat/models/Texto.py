@@ -1,28 +1,34 @@
-from django.db import models
-
 from .enums.TipoModelo import TipoModelo
 from .Extratores.extrator_utils import instancia_extrator, extrair_geral
 import joblib
 
-class Texto(models.Model):
+class Texto():
 
-    texto = models.TextField(null=False, blank=False)
+    def __init__(self, texto, corpus, tipoModelo):
+    
+        self.texto = texto
+        self.corpus = corpus
+        self.tipoModelo = tipoModelo
+ 
 
     def avaliacao(self):
+        
         atributos = self.extrair_atributos()
+     
 
-        caminho_modelo = TipoModelo.caminho(9, 1)
-
+        caminho_modelo = TipoModelo.caminho(tipo_modelo=self.tipoModelo, tipo_corpus=self.corpus)
+  
         modelo = joblib.load(caminho_modelo)
-
+  
         return modelo.predict([atributos])[0]
 
     def extrair_atributos(self):
 
-        return extrair_geral(self.texto)
+        if(self.tipoModelo == TipoModelo.GERAL):
+           return extrair_geral(self.texto)
 
-        #extrator = instancia_extrator(self.usuario.modelo, self.texto)
-        #return extrator.extrair()
+        extrator = instancia_extrator(self.tipoModelo, self.texto)
+        return extrator.extrair()
 
         
 '''

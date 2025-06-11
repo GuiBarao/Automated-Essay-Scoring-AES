@@ -1,9 +1,9 @@
-from django.db import models
+from enum import Enum 
 
 
-class TipoCorpus(models.IntegerChoices):
-    ENSINO_MEDIO = 0, "Ensino Médio"
-    FUNDAMENTAL = 1, "Fundamental"
+class TipoCorpus(Enum):
+    ENSINO_MEDIO = 0
+    FUNDAMENTAL = 1
 
     @classmethod
     def caminho_corpus(cls, tipoCorpus):

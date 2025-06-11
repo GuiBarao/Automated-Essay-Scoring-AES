@@ -1,18 +1,18 @@
-from django.db import models
+from enum import Enum
 from .TipoCorpus import TipoCorpus
 
-class TipoModelo(models.IntegerChoices):
+class TipoModelo(Enum):
 
-    AUTOCORRELACAO = 0, "Autocorrelação"
-    COERENCIA = 1, "Coerência"
-    DADOS_ESPACIAIS = 2, "Dados Espaciais"
-    DIVERSIDADE_LEXICA = 3, "Diversidade Léxica"
-    GRAMATICA = 4, "Gramática"
-    LEITURABILIDADE = 5, "Leiturabilidade"
-    MECANICA = 6, "Mecânica"
-    POS_TAGS = 7, "POS-Tags"
-    SOFISTICACAO_LEXICA = 8, "Sofisticação Léxica"
-    GERAL = 9, "Geral"
+    AUTOCORRELACAO = 0
+    COERENCIA = 1
+    DADOS_ESPACIAIS = 2
+    DIVERSIDADE_LEXICA = 3
+    GRAMATICA = 4
+    LEITURABILIDADE = 5
+    MECANICA = 6
+    POS_TAGS = 7
+    SOFISTICACAO_LEXICA = 8
+    GERAL = 9
 
     @staticmethod
     def arquivo_modelo(tipoModelo):
@@ -35,4 +35,4 @@ class TipoModelo(models.IntegerChoices):
 
         caminho_corpus = TipoCorpus.caminho_corpus(tipo_corpus)
 
-        return caminho_corpus + "\\" + TipoModelo.arquivo_modelo(tipo_modelo)
+        return caminho_corpus + TipoModelo.arquivo_modelo(tipo_modelo)
