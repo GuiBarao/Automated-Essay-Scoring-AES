@@ -8,58 +8,10 @@
     <title>Histórico de textos</title>
     <link rel="stylesheet" href="{% static 'styles/usuario/historico/styles.css' %}"/>
 </head>
-<body>
+<body onload="carregarHistorico()">
     
-    <section class="historico">
-
-        <div class="texto">
-
-            <div class="wrapper_dados">
-                <h1>Etiqueta: </h1>
-                <p> The Impact of Technology on Society </p>
-            </div>
-            
-            <div class="wrapper_dados">
-                <h2>Data de submissão:  </h2>
-                <p>03/06/2025</p>
-            </div>
-                
-
-            <div class="wrapper_dados">
-                <h2>Avaliação:  </h2>
-                <p>689</p>
-            </div>
-
-
-
-            <div class="wrapper_dados">
-                <h2>Nível da avaliação:  </h2>
-                <p>Ensino Fundamental</p>
-            </div>
-
-            <div class="wrapper_dados">
-                <h2>Critério:  </h2>
-                <p>Todos</p>
-            </div>
-
-
-            <button id="ver_texto" onclick="abrir_texto()">Ver texto</button>
-
-            <div class="texto_exibido" id="display_texto">
-                <button onclick="fechar_texto()"> X </button>
-
-                <p>  Atualmente, no Brasil, há um número alarmante de focos de incêndio, sobretudo, na região Amazônica. Tal situação trouxe à tona discussões em países europeus sobre a proteção desse bioma. Assim, é preciso considerar a preservação das florestas brasileiras como um desafio a ser enfrentado de maneira mais organizada pelo Estado soberano em acordo com a comunidade internacional. Nesse sentido, convém analisarmos os principais impasses dessa problemática.
-
-É fundamental pontuar, de início, que o Brasil é considerado o grande exportador mundial de carne bovina, tendo como consumidores os mercados asiáticos e da União Europeia. Logo, é importante colocar que esses países contribuem ativamente com a destruição do ecossistema local. Segundo o Greenpeace, nas últimas décadas, o consumo europeu desmatou uma área equivalente a Irlanda, em países como Índia, Brasil e África. Portanto, a situação de degradação da Amazônia não é causada apenas pelas necessidades nacionais, mas também pela demanda insaciável por carne, leite e derivados vinda de outras partes do globo.
-
-Vale ressaltar também que que, apesar de o país possuir uma legislação ambiental abrangente, a fiscalização é muitas vezes ineficaz visto vistas as dimensões da região. Além disso, a diversidade de interesses econômicos que podem ser gerados a partir da biodiversidade local, abre espaço a à ação de pessoas mal-intencionadas que tomam posse das áreas. Dessa maneira, é fundamental que os países desenvolvidos contribuam com a conservação, sem ameaçar a soberania nacional.
-
-Portanto, o Governo Federal deve promover a proteção ambiental em território brasileiro por meio de investimento em tecnologias de imagem e rastreamento de queimadas e desmatamento, aumentar o número de fiscais de meio ambiental e buscar formas de agronegócio sustentável através de estudos e pesquisas relacionados a área. Espera-se, com isso, reduzir a incidência de crimes ambientais e promover a valorização do nosso patrimônio natural.
-
-</p>
-            </div>
-
-        </div>
+    <section class="historico" id="secao_historico">
+    </section>
 
         <script>
 
@@ -81,9 +33,89 @@ Portanto, o Governo Federal deve promover a proteção ambiental em território 
                 display_texto.style.display = "flex"
             }
 
-        </script>
+            const carregarHistorico = () => {
+                fetch("get_historico/").then((response) => {
+                    if(response.ok){
+                        return response.json()
+                    } else {
+                        throw new Error("Falha na requisição")
+                    }
+                }).then((data) => {
+                    const section = document.getElementById("secao_historico")
+                    data.forEach((texto) => {
+                        section.appendChild(div_texto(texto))
+                    })
 
-    </section>
+                }).catch(() => {
+                    throw new Error("Falha ao carregar o histórico")
+                })
+            }
+
+            const div_texto = (texto) => {
+                const container = document.createElement("div")
+                container.classList.add("texto")
+
+                const w1 = wrapper_dados("Etiqueta: ", texto.etiqueta)
+                const w2 = wrapper_dados("Data Submissão: ", texto.timeStamp_submissao)
+                const w3 = wrapper_dados("Avaliação: ", texto.avaliacao)
+                const w4 = wrapper_dados("Nivel da avaliação: ", texto.corpus)
+                const w5 = wrapper_dados("Critério: ", texto.criterio)
+
+                const verTexto = document.createElement("button")
+                verTexto.textContent = "Ver texto"
+                verTexto.onclick = () => {
+                    verTexto.style.display = "none";
+                    textoExibido.style.display = "flex";
+                }
+
+                const textoExibido = document.createElement("div")
+                textoExibido.classList.add("texto_exibido")
+
+                const fecharTexto = document.createElement("button")
+                fecharTexto.textContent = "X"
+                
+                fecharTexto.onclick = () => {
+                    verTexto.style.display = "flex"
+                    textoExibido.style.display = "none"
+                }
+
+                const textoString = document.createElement("p")
+                textoString.textContent = texto.texto
+
+                textoExibido.appendChild(fecharTexto)
+                textoExibido.appendChild(textoString)
+
+
+                container.appendChild(w1)
+                container.appendChild(w2)
+                container.appendChild(w3)
+                container.appendChild(w4)
+                container.appendChild(w5)
+                container.appendChild(verTexto)
+                container.appendChild(textoExibido)
+
+                return container
+            }
+
+            const wrapper_dados = (dado1, dado2) => {
+                const wrapper = document.createElement("div")
+                wrapper.classList.add("wrapper_dados")
+
+                const titulo = document.createElement("h2")
+                const dado = document.createElement("p")
+
+                titulo.textContent = dado1
+                dado.textContent = dado2
+
+                wrapper.appendChild(titulo)
+                wrapper.appendChild(dado)
+
+                return wrapper
+            }
+
+
+
+        </script>
 
 </body>
 </html>

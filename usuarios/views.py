@@ -1,4 +1,4 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as logar_request
@@ -6,11 +6,12 @@ from django.contrib.auth.decorators import login_required
 from usuarios.models.Perfil import Perfil
 from aat.models.enums.TipoCorpus import TipoCorpus
 from aat.models.enums.TipoModelo import TipoModelo
+from usuarios.models.Historico import Historico
 
 def login(request):
-    if(request.method == "GET"):
+    if request.method == "GET":
         return render(request, 'usuarios/login.html')
-    elif(request.method == "POST"):
+    elif request.method == "POST":
         nome_usuario = request.POST.get("nome_usuario")
         senha = request.POST.get("senha")
 
@@ -53,4 +54,23 @@ def perfil(request):
 
 @login_required(login_url='login')
 def historico(request):
-    return render(request, "usuarios/historico.html")
+    if request.method == "GET":
+        return render(request, "usuarios/historico.html")
+
+    else:
+        return HttpResponse(404)
+
+
+@login_required(login_url='login')
+def get_historico(request):
+    if(request.method == "GET"):
+        textos = Historico.objects.filter(usuario=request.user)
+        return JsonResponse([{"texto": txt.texto,
+          "etiqueta": txt.etiqueta,
+          "timeStamp_submissao": txt.timeStamp_submissao,
+          "criterio": txt.criterio,
+          "corpus": txt.corpus,
+          "avaliacao": txt.avaliacao} for txt in textos], safe=False)
+    else:
+        return HttpResponse(404)
+

@@ -13,7 +13,6 @@
 html, body {
     height: 100%;
     font-family: var(--fonte-principal);
-    background-color: #f2e9f8e3;
 }
 
 .historico {
@@ -32,7 +31,7 @@ html, body {
     border-style: solid;
     padding: 3dvh;
     border-radius: 10px;
-    width: 100dvh;
+    min-width: 100dvh;
 
 }
 
@@ -54,6 +53,7 @@ html, body {
     background: var(--gradient_principal);
     color: white;
     cursor: pointer;
+    text-align: center;
 }
 
 .historico .texto .texto_exibido {
@@ -64,10 +64,11 @@ html, body {
     border-radius: 10px;
     padding: 5dvh;
     font-size: 20px;
-    max-width: 100dvh;
+    min-width: 100dvh;
 
 
 }
+
 
 .historico .texto .texto_exibido button{
     width: auto;
