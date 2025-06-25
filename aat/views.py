@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from aat.models.Texto import Texto
+from usuarios.models.Perfil import Perfil
 from usuarios.models.Historico import Historico
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -19,7 +20,9 @@ def submeter_texto(request):
         novo_texto = payload.get('texto')
         etiqueta = payload.get('etiqueta')
 
-        modelo = TipoModelo.GERAL
+        perfil = Perfil.objects.get(usuario=request.user.id)
+
+        modelo = TipoModelo[perfil.tipoModelo.split('.')[-1]]
         corpus = TipoCorpus.FUNDAMENTAL
 
         try:

@@ -49,7 +49,11 @@ def cadastro(request):
         
 @login_required(login_url='login')
 def perfil(request):
-    return render(request, "usuarios/perfil.html")
+    perfil = Perfil.objects.get(usuario=request.user.id)
+    return render(request, "usuarios/perfil.html", {
+        "tipoModelo" : perfil.tipoModelo,
+        "tipoCorpus" : perfil.tipoCorpus
+    })
 
 
 @login_required(login_url='login')
@@ -76,3 +80,14 @@ def get_historico(request):
     else:
         return HttpResponse(404)
 
+def ajustar_criterios(request):
+    if(request.method == "POST"):
+        criterioRequest = request.POST.get("criterio")
+        print(criterioRequest)
+        perfil = Perfil.objects.get(usuario=request.user.id)
+        print(perfil)
+        perfil.tipoModelo = TipoModelo(int(criterioRequest))
+        print(TipoModelo(int(criterioRequest)))
+        perfil.save()
+
+        return redirect("perfil")

@@ -58,20 +58,24 @@
                 <h1><img src="{% static '/images/engrenagem.svg' %}"/>  Opções</h1>
                 
                 <a href="{% url 'historico' %}">Vizualizar histórico de avaliações</a>
-                <h2>Ajustar critérios de avaliação</h2>
-                <select> 
-                    <option>Todos</option> 
-                    <option>Autocorrelação espacial</option> 
-                    <option>Coerência</option> 
-                    <option>Dados espaciais</option> 
-                    <option>Diversidade léxica</option> 
-                    <option>Gramática</option> 
-                    <option>Leiturabilidade</option> 
-                    <option>Mecânica</option> 
-                    <option>Numero de cada etiqueta morfológica</option> 
-                    <option>Sofisticação léxica</option> 
-                </select>
-                
+
+                <form method="POST" action="{% url 'ajustar_criterios' %}">
+                {% csrf_token %}
+                    <h2>Ajustar critérios de avaliação</h2>
+                    <select name="criterio"> 
+                        <option value = "9" {% if tipoModelo == "TipoModelo.GERAL" %} selected {% endif %}>Todos</option> 
+                        <option value = "0" {% if tipoModelo == "TipoModelo.AUTOCORRELACAO" %} selected {% endif %}>Autocorrelação espacial</option> 
+                        <option value = "1" {% if tipoModelo == "TipoModelo.COERENCIA" %} selected {% endif %}>Coerência</option> 
+                        <option value = "2" {% if tipoModelo == "TipoModelo.DADOS_ESPACIAIS" %} selected {% endif %}>Dados espaciais</option> 
+                        <option value = "3" {% if tipoModelo == "TipoModelo.DIVERSIDADE_LEXICA" %} selected {% endif %}>Diversidade léxica</option> 
+                        <option value = "4" {% if tipoModelo == "TipoModelo.GRAMATICA" %} selected {% endif %}>Gramática</option> 
+                        <option value = "5" {% if tipoModelo == "TipoModelo.LEITURABILIDADE" %} selected {% endif %}>Leiturabilidade</option> 
+                        <option value = "6" {% if tipoModelo == "TipoModelo.MECANICA" %} selected {% endif %}>Mecânica</option> 
+                        <option value = "7" {% if tipoModelo == "TipoModelo.POS_TAGS" %} selected {% endif %}>Numero de cada etiqueta morfológica</option> 
+                        <option value = "8" {% if tipoModelo == "TipoModelo.SOFISTICACAO_LEXICA" %} selected {% endif %}>Sofisticação léxica</option> 
+                    </select>
+                    <button type="submit">Salvar critério</button>
+                </form>
             </div>
         </div>
 
