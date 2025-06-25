@@ -74,8 +74,23 @@
                         <option value = "7" {% if tipoModelo == "TipoModelo.POS_TAGS" %} selected {% endif %}>Numero de cada etiqueta morfológica</option> 
                         <option value = "8" {% if tipoModelo == "TipoModelo.SOFISTICACAO_LEXICA" %} selected {% endif %}>Sofisticação léxica</option> 
                     </select>
-                    <button type="submit">Salvar critério</button>
+                    <button type="submit">Salvar</button>
                 </form>
+
+
+                <form method="POST" action="{% url 'ajustar_corpus' %}">
+                {% csrf_token %}
+                    <h2>Ajustar nível de avaliação</h2>
+                    <select name="corpus"> 
+                        <option value = "1" {% if tipoCorpus == "TipoCorpus.FUNDAMENTAL" %} selected {% endif %}>Ensino fundamental</option> 
+                        <option value = "0" {% if tipoCorpus == "TipoCorpus.ENSINO_MEDIO" %} selected {% endif %}>Ensino médio</option> 
+                    </select>
+                    <button type="submit">Salvar</button>
+                </form>
+
+
+
+
             </div>
         </div>
 

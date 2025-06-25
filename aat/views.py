@@ -23,7 +23,7 @@ def submeter_texto(request):
         perfil = Perfil.objects.get(usuario=request.user.id)
 
         modelo = TipoModelo[perfil.tipoModelo.split('.')[-1]]
-        corpus = TipoCorpus.FUNDAMENTAL
+        corpus = TipoCorpus[perfil.tipoCorpus.split('.')[-1]]
 
         try:
             texto = Texto( texto = novo_texto, tipoModelo=modelo, corpus=corpus)

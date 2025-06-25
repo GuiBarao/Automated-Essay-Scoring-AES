@@ -83,11 +83,23 @@ def get_historico(request):
 def ajustar_criterios(request):
     if(request.method == "POST"):
         criterioRequest = request.POST.get("criterio")
-        print(criterioRequest)
+       
         perfil = Perfil.objects.get(usuario=request.user.id)
-        print(perfil)
+   
         perfil.tipoModelo = TipoModelo(int(criterioRequest))
-        print(TipoModelo(int(criterioRequest)))
+        
         perfil.save()
 
         return redirect("perfil")
+    
+def ajustar_corpus(request):
+        if(request.method == "POST"):
+            corpusRequest = request.POST.get("corpus")
+            
+            perfil = Perfil.objects.get(usuario=request.user.id)
+            
+            perfil.tipoCorpus = TipoCorpus(int(corpusRequest))
+            
+            perfil.save()
+
+            return redirect("perfil")
