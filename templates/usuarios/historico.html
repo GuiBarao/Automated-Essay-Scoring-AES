@@ -34,7 +34,12 @@
             }
 
             const carregarHistorico = () => {
-                fetch("get_historico/").then((response) => {
+                fetch("get_historico/", {
+                method: "GET",
+                credentials:"include"
+
+                }
+                ).then((response) => {
                     if(response.ok){
                         return response.json()
                     } else {
@@ -42,7 +47,10 @@
                     }
                 }).then((data) => {
                     const section = document.getElementById("secao_historico")
+                    const i = 0;
+                    console.log(data)
                     data.forEach((texto) => {
+                        console.log(i+1)
                         section.appendChild(div_texto(texto))
                     })
 

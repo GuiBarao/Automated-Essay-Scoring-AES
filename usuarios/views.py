@@ -1,5 +1,5 @@
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as logar_request
 from django.contrib.auth.decorators import login_required
@@ -19,7 +19,7 @@ def login(request):
 
         if usuario:
             logar_request(request, usuario)
-            return HttpResponse("Autenticado")
+            return redirect("home")
         else:
             return HttpResponse("Email ou senha inválidos.")
     else:
@@ -64,7 +64,9 @@ def historico(request):
 @login_required(login_url='login')
 def get_historico(request):
     if(request.method == "GET"):
-        textos = Historico.objects.filter(usuario=request.user)
+        print("Pegando historico de", request.user)
+        textos = Historico.objects.filter(usuario=request.user.id)
+        print("Econtrando os hsitóricos", textos)
         return JsonResponse([{"texto": txt.texto,
           "etiqueta": txt.etiqueta,
           "timeStamp_submissao": txt.timeStamp_submissao,

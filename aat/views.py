@@ -15,9 +15,9 @@ def index(request):
 @csrf_exempt 
 def submeter_texto(request):
     if(request.method == 'POST'):
-
-        novo_texto = json.loads(request.body).get('texto')
-        etiqueta = json.loads(request.body).get('etiqueta')
+        payload = json.loads(request.body.decode())
+        novo_texto = payload.get('texto')
+        etiqueta = payload.get('etiqueta')
 
         modelo = TipoModelo.GERAL
         corpus = TipoCorpus.FUNDAMENTAL
