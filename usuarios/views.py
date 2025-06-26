@@ -52,7 +52,9 @@ def perfil(request):
     perfil = Perfil.objects.get(usuario=request.user.id)
     return render(request, "usuarios/perfil.html", {
         "tipoModelo" : perfil.tipoModelo,
-        "tipoCorpus" : perfil.tipoCorpus
+        "tipoCorpus" : perfil.tipoCorpus,
+        "nomeUsuario": perfil.usuario,
+        "dataRegistro": request.user.date_joined
     })
 
 
