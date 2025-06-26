@@ -7,6 +7,7 @@ from usuarios.models.Perfil import Perfil
 from aat.models.enums.TipoCorpus import TipoCorpus
 from aat.models.enums.TipoModelo import TipoModelo
 from usuarios.models.Historico import Historico
+from django.utils.timezone import localtime
 
 def login(request):
     if request.method == "GET":
@@ -70,12 +71,10 @@ def historico(request):
 @login_required(login_url='login')
 def get_historico(request):
     if(request.method == "GET"):
-        print("Pegando historico de", request.user)
         textos = Historico.objects.filter(usuario=request.user.id)
-        print("Econtrando os hsitóricos", textos)
         return JsonResponse([{"texto": txt.texto,
           "etiqueta": txt.etiqueta,
-          "timeStamp_submissao": txt.timeStamp_submissao,
+          "timeStamp_submissao": localtime(txt.timeStamp_submissao).strftime("%d/%m/%Y %H:%M"),
           "criterio": txt.criterio,
           "corpus": txt.corpus,
           "avaliacao": txt.avaliacao} for txt in textos], safe=False)

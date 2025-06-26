@@ -48,7 +48,6 @@
                 }).then((data) => {
                     const section = document.getElementById("secao_historico")
                     const i = 0;
-                    console.log(data)
                     data.forEach((texto) => {
                         console.log(i+1)
                         section.appendChild(div_texto(texto))
@@ -59,15 +58,36 @@
                 })
             }
 
+            const format_corpus = (corpus_enum) => {
+                return corpus_enum == "TipoCorpus.FUNDAMENTAL" ? "Ensino Fundamental" : "Ensino Médio"
+            }
+
+            const format_criterio = (criterio_enum) => {
+                const map_criterio = {
+                    "TipoModelo.GERAL": "Todos",
+                    "TipoModelo.AUTOCORRELACAO": "Autocorrelação",
+                    "TipoModelo.COERENCIA": "Coerência",
+                    "TipoModelo.DADOS_ESPACIAIS": "Dados espaciais",
+                    "TipoModelo.DIVERSIDADE_LEXICA": "Diversidade léxica",
+                    "TipoModelo.GRAMATICA": "Gramática",
+                    "TipoModelo.LEITURABILIDADE": "Leiturabilidade",
+                    "TipoModelo.MECANICA": "Mecânica",
+                    "TipoModelo.POS_TAGS": "Número de cada etiqueta morfológica",
+                    "TipoModelo.SOFISTICACAO_LEXICA": "Sofisticação léxica",
+                }
+
+                return map_criterio[criterio_enum]
+            }
+
             const div_texto = (texto) => {
                 const container = document.createElement("div")
                 container.classList.add("texto")
 
                 const w1 = wrapper_dados("Etiqueta: ", texto.etiqueta)
-                const w2 = wrapper_dados("Data Submissão: ", texto.timeStamp_submissao)
+                const w2 = wrapper_dados("Data/Horário da Submissão: ", texto.timeStamp_submissao)
                 const w3 = wrapper_dados("Avaliação: ", texto.avaliacao)
-                const w4 = wrapper_dados("Nivel da avaliação: ", texto.corpus)
-                const w5 = wrapper_dados("Critério: ", texto.criterio)
+                const w4 = wrapper_dados("Nivel da avaliação: ", format_corpus(texto.corpus))
+                const w5 = wrapper_dados("Critério: ", format_criterio(texto.criterio))
 
                 const verTexto = document.createElement("button")
                 verTexto.textContent = "Ver texto"

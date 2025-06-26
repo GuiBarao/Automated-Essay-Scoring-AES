@@ -8,8 +8,6 @@ from aat.models.enums.TipoCorpus import TipoCorpus
 from aat.models.enums.TipoModelo import TipoModelo
 import json
 
-# Create your views here.
-
 def index(request):
     return render(request, "aat\\index.html")
 
@@ -27,19 +25,14 @@ def submeter_texto(request):
 
         try:
             texto = Texto( texto = novo_texto, tipoModelo=modelo, corpus=corpus)
-            print("avaliando")
             avaliacao = texto.avaliacao()
             try:
-                print("Está autenticado? ", request.user.is_authenticated)
                 if request.user.is_authenticated:
-                    print("ta autenticado")
                     registro = Historico(usuario = request.user,
                                         texto=novo_texto,
                                         etiqueta=etiqueta,criterio=modelo, 
                                         corpus=corpus, avaliacao=avaliacao)
-                    print("Criou o registro")
                     registro.save()
-                    print("Salvou o registro")
             except Exception as e:
                 raise Exception("Erro ao salvar no histórico: ", e)
 
