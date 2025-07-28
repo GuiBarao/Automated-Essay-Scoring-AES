@@ -161,6 +161,7 @@ header {
 }
 
 .wrapper-label-avaliacao .avaliacao .display_avaliacao {
+    visibility: hidden;
     height: 30px;
     width: 100%;
     border-style: solid;

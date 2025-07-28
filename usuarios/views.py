@@ -75,8 +75,7 @@ def get_historico(request):
 
         textos_ordenados = textos.order_by("timeStamp_submissao")
         textos_ordenados = textos_ordenados.reverse()
-       
-
+    
         return JsonResponse([{"texto": txt.texto,
           "etiqueta": txt.etiqueta,
           "timeStamp_submissao": localtime(txt.timeStamp_submissao).strftime("%d/%m/%Y %H:%M"),
