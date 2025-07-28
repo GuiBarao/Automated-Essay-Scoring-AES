@@ -72,7 +72,7 @@
                     <textarea id="texto"> </textarea>
                 </div>
 
-                <button onclick="submeter_texto()">   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle-icon lucide-sparkle"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                <button id="botao_submeter" onclick="submeter_texto()">   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle-icon lucide-sparkle"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
                 Submeter texto</button>
             </div>
             
@@ -88,7 +88,8 @@
             const etiqueta = document.getElementById("etiqueta").value
             const requisicao = "/submeter_texto"
             const dados = {"texto" : texto_digitado, "etiqueta": etiqueta}
-            console.log("chocolate")
+            const botao = document.getElementById("botao_submeter");
+
             const opcoes_requisicao = {
                 method : "POST",
                 credentials:'include',
@@ -99,6 +100,10 @@
             };
 
             try{
+                
+                botao.disabled = true;
+                botao.innerHTML = '⌛ Avaliando...';
+
                 const resposta = await fetch(requisicao, opcoes_requisicao)
                 if(resposta.ok) {
                     const avaliacao_recebida = await resposta.json()
@@ -116,8 +121,16 @@
             catch(erro) {
                 console.error("Erro na submissão. Log: ", erro);
             }
-            
+            finally {
+                botao.disabled = false;
+                botao.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" ...></svg>
+                Submeter texto
+                `;
+
             }
+            
+    }
 
 
 

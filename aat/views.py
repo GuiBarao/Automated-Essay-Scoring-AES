@@ -14,8 +14,7 @@ def index(request):
 
 @csrf_exempt 
 def submeter_texto(request):
-    if not request.user.is_authenticated:
-        return JsonResponse({"erro": "Usuário não autenticado."}, status=401)
+
     if(request.method == 'POST'):
         payload = json.loads(request.body.decode())
         novo_texto = payload.get('texto')
