@@ -72,12 +72,17 @@ def historico(request):
 def get_historico(request):
     if(request.method == "GET"):
         textos = Historico.objects.filter(usuario=request.user.id)
+
+        textos_ordenados = textos.order_by("timeStamp_submissao")
+        textos_ordenados = textos_ordenados.reverse()
+       
+
         return JsonResponse([{"texto": txt.texto,
           "etiqueta": txt.etiqueta,
           "timeStamp_submissao": localtime(txt.timeStamp_submissao).strftime("%d/%m/%Y %H:%M"),
           "criterio": txt.criterio,
           "corpus": txt.corpus,
-          "avaliacao": txt.avaliacao} for txt in textos], safe=False)
+          "avaliacao": txt.avaliacao} for txt in textos_ordenados], safe=False)
     else:
         return HttpResponse(404)
 

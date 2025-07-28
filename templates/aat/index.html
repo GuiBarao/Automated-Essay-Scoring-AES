@@ -87,7 +87,7 @@
         const submeter_texto = async () => {
             const texto_digitado = document.getElementById("texto").value
             const etiqueta = document.getElementById("etiqueta").value
-            const requisicao = "http://127.0.0.1:8000/submeter_texto"
+            const requisicao = "/submeter_texto"
             const dados = {"texto" : texto_digitado, "etiqueta": etiqueta}
             console.log("chocolate")
             const opcoes_requisicao = {

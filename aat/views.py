@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from aat.models.enums.TipoCorpus import TipoCorpus
 from aat.models.enums.TipoModelo import TipoModelo
+from django.contrib.auth.decorators import login_required
 import json
 
 def index(request):
@@ -13,6 +14,8 @@ def index(request):
 
 @csrf_exempt 
 def submeter_texto(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"erro": "Usuário não autenticado."}, status=401)
     if(request.method == 'POST'):
         payload = json.loads(request.body.decode())
         novo_texto = payload.get('texto')
@@ -35,7 +38,6 @@ def submeter_texto(request):
                     registro.save()
             except Exception as e:
                 raise Exception("Erro ao salvar no histórico: ", e)
-
             return JsonResponse({"avaliacao" : int(avaliacao)})
             
         
