@@ -1,4 +1,4 @@
-# Automated Essay Scoring (AAT)
+# Automated Essay Scoring (AES)
 
 Web application for automated assessment of Portuguese-language essays using natural language processing and pre-trained machine learning models.
 
@@ -14,7 +14,7 @@ This application was developed as part of an undergraduate research project (PIB
 
 The application brings the research models into a web interface. Users can submit a text, select an assessment criterion and educational corpus through their profile, receive a predicted score, and consult their submission history. Rather than relying on a generative language model, the system extracts linguistic features and uses pre-trained regression models to estimate scores.
 
-The model training and experimental work are available in the companion repository: [Machine Learning for Automated Essay Scoring](https://github.com/GuiBarao/Machine-Learning-para-AAT).
+The model training and experimental work are available in the companion repository: [Machine Learning for Automated Essay Scoring](https://github.com/GuiBarao/Machine-Learning-para-AES).
 
 ## Features
 
@@ -77,13 +77,13 @@ flowchart TD
     K --> A
 ```
 
-The `aat` application handles text assessment and inference, while `usuarios` handles authentication, user preferences and submission history. Django templates provide the browser interface. Training is handled separately in the companion research repository; this application loads existing models rather than retraining them on each submission.
+The `aes` application handles text assessment and inference, while `usuarios` handles authentication, user preferences and submission history. Django templates provide the browser interface. Training is handled separately in the companion research repository; this application loads existing models rather than retraining them on each submission.
 
 ## Project structure
 
 ```text
 Avaliacao-Automatica-de-Textos/
-├── aat/
+├── aes/
 │   ├── models/
 │   │   ├── Extratores/    # Linguistic feature extraction
 │   │   ├── enums/         # Corpus and assessment model selection
@@ -168,4 +168,4 @@ Use synthetic or appropriately anonymized texts when demonstrating the applicati
 
 Guilherme Barão Machado Xavier — undergraduate research project in Information Systems, UEMS (PIBIC).
 
-[GitHub profile](https://github.com/GuiBarao) · [Companion research repository](https://github.com/GuiBarao/Machine-Learning-para-AAT)
+[GitHub profile](https://github.com/GuiBarao) · [Companion research repository](https://github.com/GuiBarao/Machine-Learning-para-AES)
